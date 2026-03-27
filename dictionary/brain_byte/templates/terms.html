@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BrainByte | Browse Tech Terms</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-dark: #1a2a36;
+            --accent-teal: #4fd1c5;
+            --white: #ffffff;
+            --text-gray: #4a5568;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header - Responsive with larger mobile nav */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            height: auto;
+            min-height: 70px;
+            background: #fff;
+            border-bottom: 1px solid #edf2f7;
+            flex-shrink: 0;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            header {
+                padding: 0 40px;
+                height: 70px;
+                min-height: 70px;
+                flex-wrap: nowrap;
+                gap: 15px;
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        @media (min-width: 768px) {
+            .logo-section {
+                gap: 12px;
+                font-size: 20px;
+            }
+        }
+
+        .logo-icon {
+            color: #1a3646;
+            font-size: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .logo-icon {
+                font-size: 26px;
+            }
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+            order: 2;
+        }
+
+        @media (min-width: 768px) {
+            .search-wrapper {
+                order: 0;
+                max-width: 500px;
+                margin: 0 20px;
+                gap: 15px;
+            }
+        }
+
+        .search-bar {
+            width: 100%;
+            background: #f1f3f5;
+            border: 1px solid transparent;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .search-bar {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        .search-bar:focus {
+            outline: none;
+            background: #fff;
+            border-color: #cbd5e0;
+            box-shadow: 0 0 0 3px rgba(26, 54, 70, 0.05);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a5568;
+            order: 1;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                gap: 30px;
+                font-size: 15px;
+                order: 0;
+            }
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            white-space: nowrap;
+            cursor: pointer;
+            padding: 10px 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            nav a {
+                padding: 0;
+                font-size: 15px;
+            }
+        }
+
+        nav i {
+            cursor: pointer;
+            font-size: 20px;
+            padding: 10px 8px;
+        }
+
+        @media (min-width: 768px) {
+            nav i {
+                font-size: 18px;
+                padding: 0;
+            }
+        }
+
+        /* Make the search icons larger on mobile */
+        .search-wrapper i {
+            font-size: 20px;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .search-wrapper i {
+                font-size: 18px;
+                padding: 0;
+            }
+        }
+
+        /* Main Wrapper - Responsive */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .main-wrapper {
+                flex-direction: row;
+            }
+        }
+
+        /* Content Panel - Responsive */
+        .content-panel {
+            flex: 1;
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 768px) {
+            .content-panel {
+                flex: 0 0 65%;
+                padding: 40px 40px;
+            }
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .breadcrumb {
+                font-size: 13px;
+                margin-bottom: 30px;
+                padding-bottom: 15px;
+            }
+        }
+
+        .breadcrumb span.link { 
+            color: var(--accent-teal); 
+            cursor: pointer; 
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: var(--accent-teal);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--accent-teal);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+                margin-bottom: 50px;
+            }
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(79, 209, 197, 0.15) 0%, rgba(79, 209, 197, 0.05) 100%);
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .category-card {
+                padding: 20px;
+            }
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-teal);
+            box-shadow: 0 10px 25px rgba(79, 209, 197, 0.2);
+            background: linear-gradient(135deg, rgba(79, 209, 197, 0.25) 0%, rgba(79, 209, 197, 0.1) 100%);
+        }
+
+        .category-icon {
+            font-size: 28px;
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .category-icon {
+                font-size: 32px;
+                margin-bottom: 12px;
+            }
+        }
+
+        .category-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        @media (min-width: 768px) {
+            .category-name {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+        }
+
+        .category-count {
+            font-size: 11px;
+            color: #a0aec0;
+        }
+
+        @media (min-width: 768px) {
+            .category-count {
+                font-size: 12px;
+            }
+        }
+
+        /* Alphabet & Number Grids */
+        .alphabet-grid, .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .alphabet-grid {
+                grid-template-columns: repeat(13, 1fr);
+                gap: 12px;
+            }
+            .numbers-grid {
+                grid-template-columns: repeat(10, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .grid-item {
+            background: rgba(79, 209, 197, 0.1);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            padding: 10px 0;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: white;
+            font-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-item {
+                padding: 12px 0;
+                font-size: 16px;
+            }
+        }
+
+        .grid-item:hover {
+            background: var(--accent-teal);
+            color: var(--bg-dark);
+            transform: scale(1.05);
+            border-color: var(--accent-teal);
+        }
+
+        /* Sidebar - Responsive */
+        .sidebar {
+            background-color: #ffffff;
+            padding: 20px;
+            border-top: 1px solid #edf2f7;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar {
+                flex: 1;
+                padding: 40px;
+                border-top: none;
+                border-left: 1px solid #edf2f7;
+            }
+        }
+
+        .action-button {
+            display: flex;
+            background-color: var(--bg-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .action-button {
+                width: fit-content;
+            }
+        }
+
+        .action-button button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .action-button button {
+                padding: 14px 28px;
+                font-size: 15px;
+            }
+        }
+
+        .action-button button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-divider {
+            width: 1px;
+            background-color: rgba(255,255,255,0.2);
+            margin: 10px 0;
+        }
+
+        @media (min-width: 768px) {
+            .btn-divider {
+                margin: 12px 0;
+            }
+        }
+
+        /* Featured Term Section */
+        .featured-term {
+            background: linear-gradient(135deg, rgba(79, 209, 197, 0.15) 0%, rgba(79, 209, 197, 0.05) 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-teal);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @media (min-width: 768px) {
+            .featured-term {
+                border-radius: 20px;
+                padding: 25px;
+                margin-bottom: 35px;
+                border-left: 5px solid var(--accent-teal);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .featured-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .featured-header {
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .featured-header h3 {
+            color: var(--accent-teal);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (min-width: 768px) {
+            .featured-header h3 {
+                font-size: 18px;
+                gap: 8px;
+            }
+        }
+
+        .refresh-btn {
+            background: rgba(79, 209, 197, 0.2);
+            border: 1px solid var(--accent-teal);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--accent-teal);
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .refresh-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+        }
+
+        .refresh-btn:hover {
+            background: var(--accent-teal);
+            color: var(--bg-dark);
+            transform: scale(1.05);
+        }
+
+        .term-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .term-name {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .term-definition {
+            color: #cbd5e0;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .term-definition {
+                line-height: 1.7;
+                margin-bottom: 15px;
+                font-size: 15px;
+            }
+        }
+
+        .term-example {
+            background: rgba(79, 209, 197, 0.1);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #a0aec0;
+            font-size: 13px;
+            border-left: 3px solid var(--accent-teal);
+        }
+
+        @media (min-width: 768px) {
+            .term-example {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--bg-dark);
+            margin: 10% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 750px;
+            border-radius: 20px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            overflow: hidden;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 768px) {
+            .modal-content {
+                margin: 5% auto;
+                border-radius: 24px;
+                max-height: 85vh;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(80px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #2a6b8f 0%, #1a4a66 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(79, 209, 197, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .modal-header {
+                padding: 28px 32px;
+            }
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--accent-teal);
+            font-weight: 800;
+        }
+
+        @media (min-width: 768px) {
+            .modal-header h2 {
+                font-size: 28px;
+            }
+        }
+
+        .close-btn {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .close-btn {
+                font-size: 32px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        .close-btn:hover {
+            color: var(--accent-teal);
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .modal-body {
+                padding: 32px;
+            }
+        }
+
+        .terms-list-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .terms-list-container {
+                max-height: 500px;
+            }
+        }
+
+        .terms-list-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .terms-list-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .terms-list-container::-webkit-scrollbar-thumb {
+            background: var(--accent-teal);
+            border-radius: 10px;
+        }
+
+        .term-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(79, 209, 197, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .term-item {
+                padding: 16px;
+                margin-bottom: 12px;
+            }
+        }
+
+        .term-item:hover {
+            background: rgba(79, 209, 197, 0.15);
+            border-color: var(--accent-teal);
+            transform: translateX(5px);
+        }
+
+        .term-item-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .term-item-name {
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+        }
+
+        .term-item-def {
+            font-size: 13px;
+            color: #cbd5e0;
+            line-height: 1.5;
+        }
+
+        @media (min-width: 768px) {
+            .term-item-def {
+                font-size: 14px;
+            }
+        }
+
+        .a1 {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .a2 {
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        .content-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        @media (min-width: 768px) {
+            .content-panel::-webkit-scrollbar {
+                width: 8px;
+            }
+        }
+        
+        .content-panel::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-section" onclick="window.location.href='/'">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <span>BrainByte.com</span>
+            </div>
+           
+            <nav>
+                <a href="{% url 'quiz_list' %}">Quizzes</a>
+                <a href="{% url 'help_center' %}">Help Centre</a>
+                <i class="fa-solid fa-gear" id="settingsIcon" style="color: #718096; cursor: pointer;"></i>
+            </nav>
+
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search a tech term (e.g. API, CPU, Terminal)">
+                <i class="fa-solid fa-search" id="searchIcon" style="color: #1a3646; cursor: pointer;"></i>
+                <i class="fa-solid fa-shuffle" id="shuffleIcon" style="color: #1a3646; cursor: pointer;"></i>
+            </div>
+        </header>
+
+        <div class="main-wrapper">
+            <main class="content-panel">
+                <div class="breadcrumb">
+                    <span class="link"><a class="a2" href="{% url 'home' %}">Home</a></span> 
+                    <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> 
+                    <span>Tech Dictionary</span>
+                </div>
+
+                <!-- Featured Term Section -->
+                <div class="featured-term" id="featuredTerm">
+                    <div class="featured-header">
+                        <h3>
+                            <i class="fas fa-star"></i> 
+                            Featured Term
+                        </h3>
+                        <button class="refresh-btn" id="refreshTermBtn" title="Get a new random term">
+                            <i class="fas fa-sync-alt"></i> Random Term
+                        </button>
+                    </div>
+                    <div class="term-name" id="featuredTermName">Loading...</div>
+                    <div class="term-definition" id="featuredTermDef">Loading...</div>
+                    <div class="term-example" id="featuredTermExample">Loading...</div>
+                </div>
+
+                <h2><i class="fas fa-tags"></i> Browse by Categories</h2>
+                <div class="category-grid" id="categoryContainer">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+
+                <h2><i class="fas fa-sort-alpha-down"></i> Browse Alphabetically</h2>
+                <div class="alphabet-grid" id="alphabetGrid">
+                    <!-- Alphabet will be populated by JavaScript -->
+                </div>
+
+                <h2><i class="fas fa-chart-line"></i> Browse by Tech Factor</h2>
+                <div class="numbers-grid" id="numbersGrid">
+                    <!-- Numbers will be populated by JavaScript -->
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="action-button">
+                    <button id="quizzesSidebarBtn"><i class="fas fa-question-circle"></i> Quizzes</button>
+                    <div class="btn-divider"></div>
+                    <button id="helpSidebarBtn"><i class="fas fa-life-ring"></i> Help Centre</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal for displaying category terms -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalCategoryTitle">Category</h2>
+                <span class="close-btn" id="closeCategoryModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="categoryTermsList" class="terms-list-container">
+                    <!-- Terms will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for displaying single term definition -->
+    <div id="definitionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTermTitle">Term</h2>
+                <span class="close-btn" id="closeDefModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                    <div style="font-size: 28px; color: var(--accent-teal); margin-bottom: 10px;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px; color: var(--accent-teal); margin-bottom: 12px;">Definition</div>
+                    <p class="modal-definition" id="modalDefinition" style="font-size: 14px; line-height: 1.6; color: #e2e8f0;"></p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(79, 209, 197, 0.1) 0%, rgba(79, 209, 197, 0.05) 100%); border-radius: 16px; padding: 20px; border-left: 4px solid var(--accent-teal);">
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 12px;">
+                        <i class="fas fa-lightbulb" style="color: var(--accent-teal); font-size: 18px;"></i>
+                        <span style="font-weight: 700; font-size: 16px; color: var(--accent-teal);">Example</span>
+                    </div>
+                    <p class="modal-example-text" id="modalExample" style="font-size: 13px; line-height: 1.5; color: #cbd5e0; font-style: italic;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Tech Terms Database
+        const techTerms = {
+            "API": { definition: "Application Programming Interface - a set of rules that allows different software applications to communicate with each other.", example: "The Google Maps API allows developers to embed maps in their websites." },
+            "CPU": { definition: "Central Processing Unit - the brain of the computer that performs most processing.", example: "The CPU executes instructions from computer programs and processes data." },
+            "RAM": { definition: "Random Access Memory - a computer's short-term memory used for active processes.", example: "More RAM allows your computer to run more applications simultaneously." },
+            "HTML": { definition: "HyperText Markup Language - the standard markup language for web pages.", example: "HTML provides the structure for websites." },
+            "CSS": { definition: "Cascading Style Sheets - a stylesheet language for styling web pages.", example: "CSS controls the layout and appearance of websites." },
+            "JavaScript": { definition: "A programming language that enables interactive web pages.", example: "JavaScript adds dynamic functionality to websites." },
+            "Python": { definition: "A high-level, interpreted programming language known for readability.", example: "Python is used for web development, data science, and AI." },
+            "SQL": { definition: "Structured Query Language - for managing relational databases.", example: "SELECT * FROM users; is an SQL query." },
+            "Firewall": { definition: "A network security system that monitors and controls traffic.", example: "Firewalls block unauthorized access to networks." },
+            "VPN": { definition: "Virtual Private Network - creates a secure connection over the internet.", example: "VPNs protect privacy and bypass geo-restrictions." },
+            "Algorithm": { definition: "A step-by-step procedure for solving a problem.", example: "Search engines use complex algorithms to rank web pages." },
+            "Blockchain": { definition: "A decentralized ledger technology for secure transactions.", example: "Bitcoin and other cryptocurrencies are built on blockchain." },
+            "Cloud": { definition: "Internet-based computing that provides shared resources.", example: "AWS, Google Cloud, and Azure are major cloud platforms." },
+            "Git": { definition: "A distributed version control system for tracking changes.", example: "Git helps developers collaborate on code projects." },
+            "Docker": { definition: "A platform for containerization of applications.", example: "Docker simplifies application deployment and scaling." }
+        };
+
+        // Categories with terms
+        const categories = [
+            { name: "Internet Terms", icon: "fas fa-globe", terms: ["API", "Firewall", "VPN", "Cloud"] },
+            { name: "Hardware Terms", icon: "fas fa-microchip", terms: ["CPU", "RAM"] },
+            { name: "Software Terms", icon: "fas fa-code", terms: ["Git", "Docker", "Algorithm"] },
+            { name: "Technical Terms", icon: "fas fa-cogs", terms: ["Blockchain", "Cloud"] },
+            { name: "Programming Languages", icon: "fas fa-laptop-code", terms: ["Python", "JavaScript", "SQL"] },
+            { name: "Web Development", icon: "fas fa-globe", terms: ["HTML", "CSS", "JavaScript", "API"] },
+            { name: "Security Terms", icon: "fas fa-shield-alt", terms: ["Firewall", "VPN", "Blockchain"] }
+        ];
+
+        const allTermNames = Object.keys(techTerms);
+
+        function getRandomTerm() {
+            const randomIndex = Math.floor(Math.random() * allTermNames.length);
+            return allTermNames[randomIndex];
+        }
+
+        function displayFeaturedTerm(termName) {
+            const term = techTerms[termName];
+            if (term) {
+                document.getElementById('featuredTermName').innerHTML = `<i class="fas fa-code"></i> ${termName}`;
+                document.getElementById('featuredTermDef').textContent = term.definition;
+                document.getElementById('featuredTermExample').innerHTML = `<i class="fas fa-quote-left"></i> ${term.example}`;
+                localStorage.setItem('featuredTerm', termName);
+            }
+        }
+
+        function loadRandomTerm() {
+            const savedTerm = localStorage.getItem('featuredTerm');
+            if (savedTerm && techTerms[savedTerm]) {
+                displayFeaturedTerm(savedTerm);
+            } else {
+                displayFeaturedTerm(getRandomTerm());
+            }
+        }
+
+        function refreshTerm() {
+            displayFeaturedTerm(getRandomTerm());
+            const featuredSection = document.getElementById('featuredTerm');
+            featuredSection.style.animation = 'none';
+            setTimeout(() => {
+                featuredSection.style.animation = 'fadeInUp 0.5s ease';
+            }, 10);
+        }
+
+        // Populate category cards
+        function populateCategories() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = '';
+            
+            categories.forEach(cat => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon"><i class="${cat.icon}"></i></div>
+                    <div class="category-name">${cat.name}</div>
+                    <div class="category-count">${cat.terms.length} terms</div>
+                `;
+                card.onclick = () => showCategoryTerms(cat.name, cat.terms);
+                container.appendChild(card);
+            });
+        }
+
+        function showCategoryTerms(categoryName, terms) {
+            const modal = document.getElementById('categoryModal');
+            const title = document.getElementById('modalCategoryTitle');
+            const container = document.getElementById('categoryTermsList');
+            
+            title.innerHTML = `<i class="fas fa-folder-open"></i> ${categoryName}`;
+            container.innerHTML = '';
+            
+            terms.forEach(term => {
+                const termInfo = techTerms[term];
+                if (termInfo) {
+                    const termDiv = document.createElement('div');
+                    termDiv.className = 'term-item';
+                    termDiv.innerHTML = `
+                        <div class="term-item-name">
+                            <i class="fas fa-terminal"></i> ${term}
+                        </div>
+                        <div class="term-item-def">${termInfo.definition.substring(0, 120)}...</div>
+                    `;
+                    termDiv.onclick = () => {
+                        closeCategoryModal();
+                        showTermDefinition(term);
+                    };
+                    container.appendChild(termDiv);
+                }
+            });
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Populate alphabet grid
+        function populateAlphabet() {
+            const alphabet = ['#', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+            const alphabetGrid = document.getElementById('alphabetGrid');
+            alphabetGrid.innerHTML = '';
+            
+            alphabet.forEach(letter => {
+                const tag = document.createElement('div');
+                tag.className = 'grid-item';
+                tag.textContent = letter;
+                tag.onclick = () => {
+                    const termsList = Object.keys(techTerms).filter(term => 
+                        term.toUpperCase().startsWith(letter === '#' ? /[^A-Za-z]/ : letter)
+                    );
+                    if (termsList.length > 0) {
+                        showCategoryTerms(`Terms starting with "${letter}"`, termsList.slice(0, 30));
+                    } else {
+                        alert(`No terms found starting with "${letter}". Try another letter!`);
+                    }
+                };
+                alphabetGrid.appendChild(tag);
+            });
+        }
+
+        function populateNumbers() {
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            const numbersGrid = document.getElementById('numbersGrid');
+            numbersGrid.innerHTML = '';
+            
+            numbers.forEach(num => {
+                const tag = document.createElement('div');
+                tag.className = 'grid-item';
+                tag.textContent = num;
+                tag.onclick = () => {
+                    alert(`🔢 Tech Factor ${num}\n\nLevel ${num} terms are coming soon!\n\nThis feature will help you find terms based on difficulty level.`);
+                };
+                numbersGrid.appendChild(tag);
+            });
+        }
+
+        function showTermDefinition(term) {
+            const termInfo = techTerms[term];
+            if (termInfo) {
+                document.getElementById('modalTermTitle').innerHTML = `<i class="fas fa-terminal"></i> ${term}`;
+                document.getElementById('modalDefinition').textContent = termInfo.definition;
+                document.getElementById('modalExample').textContent = termInfo.example;
+                document.getElementById('definitionModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeDefinitionModal() {
+            document.getElementById('definitionModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function searchTerms() {
+            const searchInput = document.getElementById('searchInput').value.trim();
+            if (!searchInput) {
+                alert('Please enter a term to search.');
+                return;
+            }
+            
+            const searchUpper = searchInput.toUpperCase();
+            const matchingTerms = Object.keys(techTerms).filter(term => 
+                term.toUpperCase().includes(searchUpper) || 
+                techTerms[term].definition.toUpperCase().includes(searchUpper)
+            );
+            
+            if (matchingTerms.length > 0) {
+                if (matchingTerms.length === 1) {
+                    showTermDefinition(matchingTerms[0]);
+                } else {
+                    showCategoryTerms(`Search Results for "${searchInput}"`, matchingTerms);
+                }
+            } else {
+                alert(`No terms found matching "${searchInput}". Try a different term or browse by category!`);
+            }
+        }
+
+        function showRandomTerm() {
+            showTermDefinition(getRandomTerm());
+        }
+
+        // Settings functionality
+        function showSettings() {
+            alert('⚙️ Settings Panel\n\nTheme, font size, and language preferences coming soon!\n\nYou can customize your experience in the full version.\n\nCurrently supported features:\n• Search for any tech term\n• Browse terms by category\n• Random term generator\n• Featured term of the moment\n• View definitions with examples');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCategories();
+            populateAlphabet();
+            populateNumbers();
+            loadRandomTerm();
+            
+            document.getElementById('closeCategoryModal').onclick = closeCategoryModal;
+            document.getElementById('closeDefModal').onclick = closeDefinitionModal;
+            
+            window.onclick = (event) => {
+                const catModal = document.getElementById('categoryModal');
+                const defModal = document.getElementById('definitionModal');
+                if (event.target === catModal) closeCategoryModal();
+                if (event.target === defModal) closeDefinitionModal();
+            };
+            
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchTerms();
+            });
+            document.getElementById('searchIcon').addEventListener('click', searchTerms);
+            document.getElementById('shuffleIcon').addEventListener('click', showRandomTerm);
+            document.getElementById('refreshTermBtn').addEventListener('click', refreshTerm);
+            
+            // Sidebar buttons
+            document.getElementById('quizzesSidebarBtn').addEventListener('click', () => {
+                window.location.href = "{% url 'quiz_list' %}";
+            });
+            document.getElementById('helpSidebarBtn').addEventListener('click', () => {
+                window.location.href = "{% url 'help_center' %}";
+            });
+            document.getElementById('settingsIcon').addEventListener('click', showSettings);
+        });
+    </script>
+</body>
+</html>

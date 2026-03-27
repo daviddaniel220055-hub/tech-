@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainByte | Tech Term Definition</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+:root {
+    --bg-navy: #163344;
+    --accent-mint: #b2f5ea;
+    --white: #ffffff;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-navy);
+    color: var(--white);
+    font-family: 'Arial', sans-serif;
+}
+
+/* Global force everything white */
+body, p, span, h1, h2, h3, h4, h5, h6, li, a {
+    color: var(--white) !important;
+}
+
+/* Navigation */
+.white-nav {
+    background-color: var(--white);
+    color: #2d3748;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2d3748;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links span {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-links span:hover {
+    color: var(--accent-mint);
+}
+
+.nav-links i {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-links i:hover {
+    color: var(--accent-mint);
+}
+
+/* Detail container */
+.detail-container {
+    padding: 60px 5%;
+    min-height: calc(100vh - 120px);
+    box-sizing: border-box;
+}
+
+/* Search box */
+.search-box-container {
+    max-width: 800px;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 4px;
+    border: none;
+    font-size: 16px;
+    background-color: white;
+    color: var(--bg-navy);
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-mint);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #718096;
+    cursor: pointer;
+}
+
+.search-icon:hover {
+    color: var(--accent-mint);
+}
+
+/* Header row */
+.header-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 40px;
+    max-width: 1200px;
+}
+
+.term-title {
+    font-size: 56px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: var(--white);
+}
+
+.audio-btn {
+    background-color: var(--accent-mint);
+    color: var(--bg-navy);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    margin-bottom: 20px;
+}
+
+.audio-btn:hover {
+    transform: scale(1.05);
+    background-color: #9fe0d4;
+}
+
+.audio-btn:active {
+    transform: scale(0.95);
+}
+
+.audio-btn.speaking {
+    animation: pulse 1s infinite;
+    background-color: #ffd966;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(178, 245, 234, 0.7);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(178, 245, 234, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(178, 245, 234, 0);
+    }
+}
+
+/* Labels */
+.label-italic {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 24px;
+    display: block;
+    margin: 35px 0 15px 0;
+    color: var(--white);
+}
+
+.bold-label {
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Body text */
+.body-text {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 900px;
+    font-weight: 500;
+    color: var(--white);
+}
+
+/* Lists */
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item-list li {
+    font-size: 16px;
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+    color: var(--white);
+}
+
+.item-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--white);
+}
+
+/* Links */
+a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* No results */
+.no-result {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-result i {
+    font-size: 64px;
+    color: var(--accent-mint);
+    margin-bottom: 20px;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--bg-navy);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .term-title {
+        font-size: 36px;
+    }
+    
+    .label-italic {
+        font-size: 20px;
+    }
+    
+    .body-text {
+        font-size: 14px;
+    }
+    
+    .audio-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="white-nav">
+        <div class="logo">
+            <i class="fas fa-brain"></i> BrainByte.com
+        </div>
+        <div class="nav-links">
+            <span onclick="window.location.href='{% url 'home' %}'">Home</span>
+            <span onclick="window.location.href='{% url 'terms' %}'">Terms</span>
+            <span onclick="window.location.href='{% url 'quiz_list' %}'">Quizzes</span>
+            <span onclick="window.location.href='{% url 'help_center' %}'">Help Centre</span>
+            <i class="fas fa-cog" id="settingsIcon"></i>
+        </div>
+    </nav>
+    
+    <div class="detail-container">
+        <form method="GET" action="{% url 'search_results' %}">
+            <div class="search-box-container">
+                <input type="text" name="q" class="search-input" placeholder="Search for a term..." value="{{ query }}">
+                <button type="submit" style="display:none;"></button>
+                <i class="fas fa-search search-icon" onclick="this.parentElement.parentElement.submit()"></i>
+            </div>
+        </form>
+
+        {% for search in search_list %}
+            <div class="header-row">
+                <div class="audio-btn" onclick="speakTerm('{{ search.word|escapejs }}', '{{ search.meaning|escapejs }}')">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+
+            <h1 class="term-title">{{ search.word }}</h1>
+
+            <span class="label-italic">Definition:</span>
+            <p class="body-text">{{ search.meaning }}</p>
+
+            {% if search.components %}
+                <span class="label-italic">Components:</span>
+                <p class="body-text">{{ search.components }}</p>
+            {% endif %}
+
+            {% if search.properties %}
+                <span class="label-italic">Properties:</span>
+                <p class="body-text">{{ search.properties }}</p>
+            {% endif %}
+
+            <span class="label-italic">Example:</span>
+            <p class="body-text">{{ search.example }}</p>
+
+            <br><br>
+        {% empty %}
+            <div class="no-result">
+                <i class="fas fa-search"></i>
+                <h2>No results found</h2>
+                <p>Try searching for a different term, or browse our dictionary for tech terms.</p>
+                <div style="margin-top: 20px;">
+                    <span class="label-italic">Popular searches:</span>
+                    <div style="margin-top: 10px;">
+                        <a href="?q=API" style="display: inline-block; margin: 5px; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 20px;">API</a>
+                        <a href="?q=CPU" style="display: inline-block; margin: 5px; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 20px;">CPU</a>
+                        <a href="?q=RAM" style="display: inline-block; margin: 5px; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 20px;">RAM</a>
+                        <a href="?q=Terminal" style="display: inline-block; margin: 5px; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 20px;">Terminal</a>
+                        <a href="?q=Firewall" style="display: inline-block; margin: 5px; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 20px;">Firewall</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Speech Synthesis for audio button
+        let currentUtterance = null;
+        let isSpeaking = false;
+        
+        function speakTerm(term, definition) {
+            // Stop any currently playing speech
+            if (window.speechSynthesis.speaking || isSpeaking) {
+                window.speechSynthesis.cancel();
+                if (currentUtterance) {
+                    currentUtterance = null;
+                }
+                isSpeaking = false;
+                
+                // Reset button icon
+                const audioBtn = document.querySelector('.audio-btn');
+                if (audioBtn) {
+                    audioBtn.classList.remove('speaking');
+                    audioBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+                return;
+            }
+            
+            // Create the text to be spoken
+            const textToSpeak = `${term}. ${definition}`;
+            
+            // Create new utterance
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            currentUtterance = utterance;
+            
+            // Configure speech settings
+            utterance.rate = 0.9; // Slightly slower for better comprehension
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Try to use a female voice if available
+            const voices = window.speechSynthesis.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Google UK English Female') || voice.name.includes('Samantha'));
+            if (femaleVoice) {
+                utterance.voice = femaleVoice;
+            }
+            
+            // Update button to show playing state
+            const audioBtn = document.querySelector('.audio-btn');
+            if (audioBtn) {
+                audioBtn.classList.add('speaking');
+                audioBtn.innerHTML = '<i class="fas fa-stop"></i>';
+            }
+            isSpeaking = true;
+            
+            // Event when speech starts
+            utterance.onstart = function() {
+                console.log('Speech started');
+            };
+            
+            // Event when speech ends
+            utterance.onend = function() {
+                if (audioBtn) {
+                    audioBtn.classList.remove('speaking');
+                    audioBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+                isSpeaking = false;
+                currentUtterance = null;
+            };
+            
+            // Event on error
+            utterance.onerror = function(event) {
+                console.error('Speech error:', event);
+                if (audioBtn) {
+                    audioBtn.classList.remove('speaking');
+                    audioBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+                isSpeaking = false;
+                currentUtterance = null;
+                alert('Sorry, there was an error with the speech synthesis. Please try again.');
+            };
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Load voices (helps with voice selection)
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+        
+        // Settings functionality
+        const settingsIcon = document.getElementById('settingsIcon');
+        if (settingsIcon) {
+            settingsIcon.addEventListener('click', () => {
+                alert('⚙️ Settings Panel\n\nTheme, font size, and language preferences coming soon!\n\nYou can customize your experience in the full version.');
+            });
+        }
+        
+        // Add keyboard shortcut for audio (press 'A' key)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'a' || event.key === 'A') {
+                const audioBtn = document.querySelector('.audio-btn');
+                if (audioBtn && audioBtn.style.display !== 'none') {
+                    audioBtn.click();
+                }
+            }
+        });
+        
+        // Tooltip for audio button
+        const audioBtn = document.querySelector('.audio-btn');
+        if (audioBtn) {
+            audioBtn.title = "Click to hear pronunciation (or press 'A' key)";
+        }
+    </script>
+</body>
+</html>

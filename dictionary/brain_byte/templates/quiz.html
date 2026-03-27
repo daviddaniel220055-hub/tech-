@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainByte Quiz</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+        --bg-dark: #1a2a36;
+        --accent-teal: #4fd1c5;
+        --white: #ffffff;
+        --text-gray: #4a5568;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--white);
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 15px 5%; background-color: var(--white); color: #334155;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        flex-wrap: wrap;
+        gap: 15px;
+        transition: background-color 0.3s;
+    }
+    .logo { font-weight: 800; color: #2c5282; font-size: 18px; }
+    .logo i { color: var(--accent-teal); margin-right: 8px; }
+    .search-bar { background: #f1f5f9; border-radius: 6px; padding: 10px 15px; display: flex; align-items: center; width: 300px; border: 1px solid #e2e8f0;}
+    .search-bar input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; color: #475569;}
+    .search-bar i { color: #94a3b8; cursor: pointer; }
+    .nav-links a { text-decoration: none; color: #475569; font-weight: 500; margin-left: 20px; transition: color 0.2s;}
+    .nav-links a:hover { color: var(--accent-teal); }
+    .nav-links i { cursor: pointer; font-size: 18px; margin-left: 20px; transition: color 0.2s;}
+    .nav-links i:hover { color: var(--accent-teal); }
+
+    /* Container */
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 5%;}
+    .breadcrumb { font-size: 13px; color: #a0aec0; margin-bottom: 12px;}
+    hr { border: 0; border-top: 1px solid #2d3748; margin-bottom: 30px;}
+    h2 { font-size: 28px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; color: var(--accent-teal); }
+
+    .question-wrap { margin-bottom: 40px; }
+    .question-text { font-weight: 600; margin-bottom: 25px; font-size: 20px; line-height: 1.5; }
+
+    /* Quiz options */
+    .quiz-option {
+        border: 2px solid #2d3748;
+        padding: 18px;
+        margin: 12px 0;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s;
+        background: rgba(255,255,255,0.03);
+    }
+    .quiz-option:hover {
+        border-color: var(--accent-teal);
+        background: rgba(79, 209, 197, 0.05);
+    }
+    .quiz-option.selected-option {
+        border-color: var(--accent-teal);
+        background: rgba(79, 209, 197, 0.15);
+    }
+    .letter-box {
+        background: var(--white);
+        color: black;
+        font-weight: bold;
+        padding: 4px 12px;
+        margin-right: 15px;
+        border-radius: 4px;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    .view-btn {
+        background-color: var(--accent-teal);
+        border: none;
+        padding: 12px 28px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--bg-dark);
+        display: inline-block;
+        transition: all 0.2s;
+        font-size: 16px;
+    }
+    .view-btn:hover {
+        background-color: #3cb8ab;
+        transform: translateY(-2px);
+    }
+
+    /* Progress indicator */
+    .progress {
+        color: var(--text-gray);
+        margin-bottom: 20px;
+        font-size: 14px;
+        background: rgba(255,255,255,0.05);
+        padding: 8px 15px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+
+    /* Quiz selector */
+    .quiz-selector {
+        margin-bottom: 30px;
+        padding: 15px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .quiz-selector label {
+        font-weight: 600;
+        color: var(--accent-teal);
+    }
+    .quiz-selector select {
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: 1px solid #2d3748;
+        background: var(--bg-dark);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        flex: 1;
+        min-width: 200px;
+    }
+    .quiz-selector select:hover {
+        border-color: var(--accent-teal);
+    }
+    
+    .quiz-feedback {
+        margin-top: 20px;
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: rgba(79, 209, 197, 0.1);
+        border-left: 4px solid var(--accent-teal);
+        color: #e2e8f0;
+        font-size: 15px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+    
+    /* Score display */
+    .score-display {
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        background: rgba(79, 209, 197, 0.1);
+        border-radius: 8px;
+        display: inline-block;
+        font-weight: bold;
+    }
+    
+    /* All quizzes grid */
+    .all-quizzes-header { margin-top: 60px;}
+    .all-quizzes-header h3 { font-size: 24px; margin-bottom: 12px; color: var(--accent-teal);}
+    .all-quizzes-header p { color: var(--text-gray); font-size: 15px; margin: 12px 0 30px 0;}
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;}
+    .card { border: 1px solid #2d3748; padding: 25px; border-radius: 12px; background-color: rgba(255,255,255,0.03); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;}
+    .card:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(0,0,0,0.2); border-color: var(--accent-teal);}
+    .card i { font-size: 32px; margin-bottom: 15px; display: block; color: var(--accent-teal);}
+    .card h4 { margin-bottom: 12px; font-size: 20px; color: var(--white);}
+    .card p { color: var(--text-gray); font-size: 14px; line-height: 1.6;}
+    .card .question-count { font-size: 12px; color: var(--accent-teal); margin-top: 10px;}
+    
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7);
+        animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background-color: var(--bg-dark);
+        margin: 5% auto;
+        padding: 0;
+        width: 90%;
+        max-width: 700px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #4a5568;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 28px;
+        color: var(--accent-teal);
+    }
+
+    .close-btn {
+        color: #cbd5e0;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+        color: var(--accent-teal);
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .modal-label {
+        font-weight: bold;
+        font-size: 18px;
+        display: block;
+        margin: 0 0 15px 0;
+        color: var(--accent-teal);
+    }
+
+    .modal-definition {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #cbd5e0;
+        margin-bottom: 25px;
+    }
+
+    .modal-example {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #4a5568;
+    }
+
+    .modal-example-label {
+        font-weight: bold;
+        font-size: 16px;
+        color: var(--accent-teal);
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .modal-example-text {
+        font-size: 14px;
+        color: #cbd5e0;
+        background: rgba(255,255,255,0.05);
+        padding: 12px;
+        border-radius: 8px;
+        font-family: monospace;
+    }
+    
+    /* Settings Panel */
+    .settings-panel {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--bg-dark);
+        border-radius: 20px;
+        padding: 30px;
+        width: 90%;
+        max-width: 500px;
+        z-index: 1001;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        animation: slideDown 0.3s;
+        border: 1px solid var(--accent-teal);
+    }
+    
+    .settings-panel h3 {
+        color: var(--accent-teal);
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+    
+    .settings-panel .setting-option {
+        margin-bottom: 20px;
+    }
+    
+    .settings-panel label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--white);
+        font-weight: 500;
+    }
+    
+    .settings-panel select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #4a5568;
+        background-color: var(--white);
+        font-size: 14px;
+    }
+    
+    .settings-panel button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        background-color: var(--accent-teal);
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        color: var(--bg-dark);
+        width: 100%;
+    }
+    
+    .settings-panel button:hover {
+        background-color: #3cb8ab;
+    }
+    
+    .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 1000;
+    }
+    
+    @media (max-width: 768px) {
+        .navbar {
+            flex-direction: column;
+            text-align: center;
+        }
+        .search-bar {
+            width: 100%;
+        }
+        .quiz-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo"><i class="fa-solid fa-brain"></i> BrainByte.com</div>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search a tech term (e.g. API, UI, Terminal)">
+        <i class="fa-solid fa-search"></i>
+    </div>
+    <div class="nav-links">
+        <a href="{% url 'terms' %}">Terms</a>
+        <a href="{% url 'quiz_list' %}">Quizzes</a>
+        <a href="{% url 'help_center' %}">Help Centre</a>
+        <i class="fa-solid fa-gear" id="settingsIcon"></i>
+    </div>
+</header>
+
+<div class="container">
+    <div class="breadcrumb">Home > Technology Quizzes</div>
+    <hr>
+
+    <!-- Quiz Selector -->
+    <div class="quiz-selector">
+        <label><i class="fas fa-layer-group"></i> Select Quiz:</label>
+        <select id="quizSelector">
+            <option value="0">Computer Science Basics</option>
+            <option value="1">Web Development Fundamentals</option>
+            <option value="2">Programming Languages</option>
+            <option value="3">Networking & Security</option>
+            <option value="4">Database Concepts</option>
+        </select>
+        <button id="randomQuizBtn" class="view-btn" style="padding: 10px 20px; margin: 0;">
+            <i class="fas fa-random"></i> Random Quiz
+        </button>
+    </div>
+
+    <div id="quizArea">
+        <h2><i class="fa-regular fa-lightbulb" style="color: #fbbf24;"></i> <span id="quizTitle">Computer Science Basics</span></h2>
+        
+        <div id="progressDisplay" class="progress">
+            <i class="fas fa-question-circle"></i> Question <span id="currentQNum">1</span> of <span id="totalQNum">5</span>
+        </div>
+        
+        <div id="scoreDisplay" class="score-display">
+            <i class="fas fa-star"></i> Score: <span id="scoreValue">0</span>
+        </div>
+
+        <div class="question-text" id="quizQuestionText">
+            Loading quiz...
+        </div>
+        
+        <div id="quizOptionsContainer"></div>
+        
+        <div id="quizFeedback" class="quiz-feedback" style="display: none;"></div>
+        
+        <div class="action-buttons">
+            <button id="submitQuizBtn" class="view-btn">Submit Answer</button>
+            <button id="nextQuizBtn" class="view-btn" style="background-color: #4a627a; display: none;">Next Question →</button>
+            <button id="resetQuizBtn" class="view-btn" style="background-color: #2d3748;">Reset Quiz</button>
+        </div>
+    </div>
+
+    <!-- All quizzes section -->
+    <div class="all-quizzes-header">
+        <h3><i class="fas fa-layer-group"></i> All Quizzes</h3>
+        <p>Students, teachers, IT professionals are free to use BrainByte.com computer quizzes for educational purposes.</p>
+    </div>
+
+    <div class="quiz-grid" id="quizGrid">
+        <!-- Quizzes will be populated by JavaScript -->
+    </div>
+</div>
+
+<!-- Settings Panel -->
+<div id="settingsOverlay" class="overlay"></div>
+<div id="settingsPanel" class="settings-panel">
+    <h3><i class="fas fa-cog"></i> Settings</h3>
+    <div class="setting-option">
+        <label><i class="fas fa-palette"></i> Theme Preference</label>
+        <select id="themeSelect">
+            <option value="default">Default (Dark)</option>
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+        </select>
+    </div>
+    <div class="setting-option">
+        <label><i class="fas fa-font"></i> Font Size</label>
+        <select id="fontSizeSelect">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+    <div class="setting-option">
+        <label><i class="fas fa-language"></i> Language</label>
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">中文</option>
+        </select>
+    </div>
+    <button id="saveSettingsBtn">Save Settings</button>
+    <button id="closeSettingsBtn" style="margin-top: 10px; background-color: #4a627a;">Close</button>
+</div>
+
+<!-- Modal for displaying definitions -->
+<div id="definitionModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTermTitle">Term</h2>
+            <span class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="modal-label">Definition:</div>
+            <p class="modal-definition" id="modalDefinition"></p>
+            <div class="modal-example">
+                <div class="modal-example-label">Example:</div>
+                <p class="modal-example-text" id="modalExample"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============= SETTINGS FUNCTIONALITY =============
+const settingsIcon = document.getElementById('settingsIcon');
+const settingsPanel = document.getElementById('settingsPanel');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+const themeSelect = document.getElementById('themeSelect');
+const fontSizeSelect = document.getElementById('fontSizeSelect');
+const languageSelect = document.getElementById('languageSelect');
+
+function openSettings() {
+    settingsPanel.style.display = 'block';
+    settingsOverlay.style.display = 'block';
+}
+
+function closeSettings() {
+    settingsPanel.style.display = 'none';
+    settingsOverlay.style.display = 'none';
+}
+
+function applySettings() {
+    const theme = themeSelect.value;
+    const fontSize = fontSizeSelect.value;
+    const language = languageSelect.value;
+    
+    // Apply font size
+    let fontSizeValue = '16px';
+    if (fontSize === 'small') fontSizeValue = '14px';
+    if (fontSize === 'medium') fontSizeValue = '16px';
+    if (fontSize === 'large') fontSizeValue = '18px';
+    document.body.style.fontSize = fontSizeValue;
+    
+    // Apply theme
+    if (theme === 'light') {
+        document.documentElement.style.setProperty('--bg-dark', '#f0f4f8');
+        document.documentElement.style.setProperty('--white', '#1a2a36');
+        document.documentElement.style.setProperty('--text-gray', '#4a5568');
+        document.querySelector('.navbar').style.backgroundColor = '#ffffff';
+    } else if (theme === 'dark') {
+        document.documentElement.style.setProperty('--bg-dark', '#0a1a2a');
+        document.documentElement.style.setProperty('--white', '#ffffff');
+        document.documentElement.style.setProperty('--text-gray', '#cbd5e0');
+        document.querySelector('.navbar').style.backgroundColor = '#1a2a36';
+    } else {
+        document.documentElement.style.setProperty('--bg-dark', '#1a2a36');
+        document.documentElement.style.setProperty('--white', '#ffffff');
+        document.documentElement.style.setProperty('--text-gray', '#4a5568');
+        document.querySelector('.navbar').style.backgroundColor = '#ffffff';
+    }
+    
+    // Language preference
+    if (language !== 'en') {
+        const messages = {
+            'es': 'Preferencia de idioma establecida a Español',
+            'fr': 'Préférence de langue définie sur Français',
+            'de': 'Spracheinstellung auf Deutsch gesetzt',
+            'zh': '语言偏好设置为中文'
+        };
+        setTimeout(() => alert(messages[language] || `Language preference set to ${language}`), 100);
+    }
+    
+    // Save to localStorage
+    localStorage.setItem('brainbyte_theme', theme);
+    localStorage.setItem('brainbyte_fontSize', fontSize);
+    localStorage.setItem('brainbyte_language', language);
+}
+
+function loadSavedSettings() {
+    const savedTheme = localStorage.getItem('brainbyte_theme');
+    const savedFontSize = localStorage.getItem('brainbyte_fontSize');
+    const savedLanguage = localStorage.getItem('brainbyte_language');
+    
+    if (savedTheme) themeSelect.value = savedTheme;
+    if (savedFontSize) fontSizeSelect.value = savedFontSize;
+    if (savedLanguage) languageSelect.value = savedLanguage;
+    
+    applySettings();
+}
+
+settingsIcon.addEventListener('click', openSettings);
+saveSettingsBtn.addEventListener('click', () => {
+    applySettings();
+    closeSettings();
+});
+closeSettingsBtn.addEventListener('click', closeSettings);
+settingsOverlay.addEventListener('click', closeSettings);
+
+// ============= COMPLETE QUIZ DATABASE =============
+const quizzes = [
+    {
+        id: 0,
+        title: "Computer Science Basics",
+        description: "Test your knowledge of fundamental computer science concepts! Perfect for beginners.",
+        questions: [
+            { text: "What does CPU stand for?", options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Performance Unit"], correct: 0 },
+            { text: "Which of the following is a non-volatile memory?", options: ["RAM", "Cache", "SSD", "Register"], correct: 2 },
+            { text: "What does API stand for?", options: ["Application Programming Interface", "Advanced Peripheral Integration", "Automated Program Isolation", "Analog Process Instruction"], correct: 0 },
+            { text: "What does SQL stand for?", options: ["Structured Query Language", "Simple Question Language", "System Query Logic", "Sequential Quality Link"], correct: 0 },
+            { text: "What is the main function of an operating system?", options: ["Manage hardware and software resources", "Browse the internet", "Edit documents", "Play games"], correct: 0 }
+        ]
+    },
+    {
+        id: 1,
+        title: "Web Development Fundamentals",
+        description: "Learn about HTML, CSS, JavaScript and modern web technologies.",
+        questions: [
+            { text: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0 },
+            { text: "Which CSS property changes text color?", options: ["text-color", "font-color", "color", "text-style"], correct: 2 },
+            { text: "What does CSS stand for?", options: ["Cascading Style Sheets", "Computer Style Sheets", "Creative Style Sheets", "Colorful Style Sheets"], correct: 0 },
+            { text: "Which of these is a JavaScript framework?", options: ["React", "Django", "Laravel", "Rails"], correct: 0 },
+            { text: "What does HTTP stand for?", options: ["HyperText Transfer Protocol", "Hyper Transfer Text Protocol", "High Transfer Text Protocol", "HyperText Technical Protocol"], correct: 0 }
+        ]
+    },
+    {
+        id: 2,
+        title: "Programming Languages",
+        description: "Test your knowledge about popular programming languages and their features.",
+        questions: [
+            { text: "Which of these is a programming language?", options: ["HTML", "CSS", "Python", "HTTP"], correct: 2 },
+            { text: "What is Python known for?", options: ["Web development only", "Game development only", "Readability and versatility", "Mobile apps only"], correct: 2 },
+            { text: "Which language is primarily used for Android development?", options: ["Swift", "Kotlin/Java", "Objective-C", "C#"], correct: 1 },
+            { text: "What does OOP stand for?", options: ["Object-Oriented Programming", "Order of Operations", "Object Organization Protocol", "Operational Output Process"], correct: 0 },
+            { text: "Which language is used for iOS development?", options: ["Kotlin", "Java", "Swift", "C++"], correct: 2 }
+        ]
+    },
+    {
+        id: 3,
+        title: "Networking & Security",
+        description: "Learn about networks, protocols, and cybersecurity concepts.",
+        questions: [
+            { text: "What does IP stand for?", options: ["Internet Protocol", "Internal Program", "Internet Provider", "Interface Protocol"], correct: 0 },
+            { text: "What is the purpose of a firewall?", options: ["Monitor network traffic and block threats", "Increase internet speed", "Store files", "Edit photos"], correct: 0 },
+            { text: "What does HTTPS stand for?", options: ["HyperText Transfer Protocol Secure", "Hyper Transfer Text Protocol Secure", "High Transfer Text Protocol Secure", "HyperText Technical Protocol Secure"], correct: 0 },
+            { text: "What is phishing?", options: ["A type of fishing", "A cyber attack to steal information", "A network protocol", "A programming language"], correct: 1 },
+            { text: "What does VPN stand for?", options: ["Virtual Private Network", "Very Private Network", "Virtual Public Network", "Visual Private Network"], correct: 0 }
+        ]
+    },
+    {
+        id: 4,
+        title: "Database Concepts",
+        description: "Test your knowledge about databases, SQL, and data management.",
+        questions: [
+            { text: "What does SQL stand for?", options: ["Structured Query Language", "Simple Query Language", "System Query Language", "Standard Query Language"], correct: 0 },
+            { text: "What is a primary key?", options: ["A unique identifier for records", "The first column in a table", "The most important data", "A type of index"], correct: 0 },
+            { text: "Which of these is a NoSQL database?", options: ["MySQL", "PostgreSQL", "MongoDB", "Oracle"], correct: 2 },
+            { text: "What does CRUD stand for?", options: ["Create, Read, Update, Delete", "Copy, Run, Update, Delete", "Create, Read, Use, Delete", "Copy, Read, Update, Delete"], correct: 0 },
+            { text: "What is a foreign key?", options: ["A key from another table", "A key from another country", "A secondary password", "A backup key"], correct: 0 }
+        ]
+    }
+];
+
+// Quiz state
+let currentQuizId = 0;
+let currentQuestionIndex = 0;
+let selectedAnswer = null;
+let isAnswered = false;
+let score = 0;
+
+// DOM elements
+const quizTitle = document.getElementById("quizTitle");
+const quizQuestionEl = document.getElementById("quizQuestionText");
+const optionsContainer = document.getElementById("quizOptionsContainer");
+const submitBtn = document.getElementById("submitQuizBtn");
+const nextBtn = document.getElementById("nextQuizBtn");
+const resetBtn = document.getElementById("resetQuizBtn");
+const feedbackDiv = document.getElementById("quizFeedback");
+const quizSelector = document.getElementById("quizSelector");
+const currentQNum = document.getElementById("currentQNum");
+const totalQNum = document.getElementById("totalQNum");
+const scoreValue = document.getElementById("scoreValue");
+
+// Get current quiz
+function getCurrentQuiz() {
+    return quizzes[currentQuizId];
+}
+
+// Get current question
+function getCurrentQuestion() {
+    const quiz = getCurrentQuiz();
+    return quiz.questions[currentQuestionIndex];
+}
+
+// Update progress display
+function updateProgress() {
+    const quiz = getCurrentQuiz();
+    currentQNum.textContent = currentQuestionIndex + 1;
+    totalQNum.textContent = quiz.questions.length;
+    scoreValue.textContent = score;
+}
+
+// Display current question
+function displayQuestion() {
+    const quiz = getCurrentQuiz();
+    const question = getCurrentQuestion();
+    
+    quizTitle.textContent = quiz.title;
+    quizQuestionEl.textContent = question.text;
+    updateProgress();
+    
+    optionsContainer.innerHTML = "";
+    const letters = ['A', 'B', 'C', 'D'];
+    
+    question.options.forEach((opt, idx) => {
+        const optionDiv = document.createElement("div");
+        optionDiv.className = "quiz-option";
+        optionDiv.setAttribute("data-opt-index", idx);
+        
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "letter-box";
+        letterSpan.textContent = letters[idx];
+        
+        const textNode = document.createTextNode(" " + opt);
+        
+        optionDiv.appendChild(letterSpan);
+        optionDiv.appendChild(textNode);
+        
+        optionDiv.addEventListener("click", function() {
+            if (isAnswered) {
+                showFeedback("You already answered this question! Use 'Next Question' or 'Reset Quiz'.", "#f59e0b");
+                return;
+            }
+            document.querySelectorAll(".quiz-option").forEach(optEl => {
+                optEl.classList.remove("selected-option");
+            });
+            this.classList.add("selected-option");
+            selectedAnswer = idx;
+        });
+        
+        optionsContainer.appendChild(optionDiv);
+    });
+    
+    selectedAnswer = null;
+    isAnswered = false;
+    feedbackDiv.style.display = "none";
+    submitBtn.style.display = "inline-block";
+    nextBtn.style.display = "none";
+}
+
+function showFeedback(message, borderColor = "#4fd1c5") {
+    feedbackDiv.innerHTML = message;
+    feedbackDiv.style.display = "block";
+    feedbackDiv.style.borderLeftColor = borderColor;
+}
+
+function handleSubmit() {
+    if (isAnswered) {
+        showFeedback("You already answered this question. Click 'Next Question' to continue.", "#f59e0b");
+        return;
+    }
+    
+    if (selectedAnswer === null) {
+        showFeedback("Please select an answer before submitting.", "#f97316");
+        return;
+    }
+    
+    const question = getCurrentQuestion();
+    const isCorrect = (selectedAnswer === question.correct);
+    
+    if (isCorrect) {
+        score++;
+        updateProgress();
+        showFeedback(`✅ Correct! "${question.options[selectedAnswer]}" is the right answer. Well done!`, "#4fd1c5");
+    } else {
+        showFeedback(`❌ Incorrect. You chose "${question.options[selectedAnswer]}". The correct answer is "${question.options[question.correct]}". Keep learning!`, "#f87171");
+    }
+    
+    isAnswered = true;
+    submitBtn.style.display = "none";
+    nextBtn.style.display = "inline-block";
+}
+
+function nextQuestion() {
+    const quiz = getCurrentQuiz();
+    
+    if (currentQuestionIndex + 1 >= quiz.questions.length) {
+        const percentage = Math.round((score / quiz.questions.length) * 100);
+        let message = "";
+        if (percentage >= 80) {
+            message = "Excellent! 🎉 You're a tech wizard!";
+        } else if (percentage >= 50) {
+            message = "Good job! Keep practicing.";
+        } else {
+            message = "Don't worry! Try again to improve your score.";
+        }
+        
+        showFeedback(`🎯 Quiz Complete!\n\nYour Score: ${score}/${quiz.questions.length} (${percentage}%)\n\n${message}`, "#4fd1c5");
+        submitBtn.style.display = "none";
+        nextBtn.style.display = "none";
+        resetBtn.style.display = "inline-block";
+        isAnswered = true;
+        return;
+    }
+    
+    currentQuestionIndex++;
+    displayQuestion();
+}
+
+function resetQuiz() {
+    currentQuestionIndex = 0;
+    selectedAnswer = null;
+    isAnswered = false;
+    score = 0;
+    updateProgress();
+    displayQuestion();
+    document.querySelector(".quiz-area").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function changeQuiz() {
+    currentQuizId = parseInt(quizSelector.value);
+    resetQuiz();
+}
+
+function randomQuiz() {
+    const randomId = Math.floor(Math.random() * quizzes.length);
+    quizSelector.value = randomId;
+    changeQuiz();
+    showFeedback("✨ Random quiz loaded! Test your knowledge!", "#4fd1c5");
+    setTimeout(() => {
+        if (!isAnswered) feedbackDiv.style.display = "none";
+    }, 2000);
+}
+
+// Populate quiz grid
+function populateQuizGrid() {
+    const grid = document.getElementById("quizGrid");
+    grid.innerHTML = "";
+    quizzes.forEach(quiz => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => {
+            quizSelector.value = quiz.id;
+            changeQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        card.innerHTML = `
+            <i class="fa-solid fa-brain"></i>
+            <h4>${quiz.title}</h4>
+            <p>${quiz.description}</p>
+            <div class="question-count"><i class="fas fa-question-circle"></i> ${quiz.questions.length} questions</div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Term definitions
+const termDefinitions = {
+    "API": { def: "Application Programming Interface - a set of rules that allows different software applications to communicate.", example: "The Google Maps API allows developers to embed maps." },
+    "CPU": { def: "Central Processing Unit - the primary component that performs most processing.", example: "The CPU executes instructions from computer programs." },
+    "RAM": { def: "Random Access Memory - a computer's short-term memory.", example: "More RAM allows you to run more applications." },
+    "Terminal": { def: "A text-based interface to interact with an operating system.", example: "Developers use the terminal to run commands." }
+};
+
+// Modal functions
+const modal = document.getElementById('definitionModal');
+const modalTermTitle = document.getElementById('modalTermTitle');
+const modalDefinition = document.getElementById('modalDefinition');
+const modalExample = document.getElementById('modalExample');
+
+function showTermDefinition(term) {
+    const info = termDefinitions[term];
+    if (info) {
+        modalTermTitle.textContent = term;
+        modalDefinition.textContent = info.def;
+        modalExample.textContent = info.example;
+        modal.style.display = 'block';
+    }
+}
+
+function closeModal() {
+    modal.style.display = 'none';
+}
+
+document.querySelector('.close-btn')?.addEventListener('click', closeModal);
+window.onclick = function(event) {
+    if (event.target == modal) closeModal();
+};
+
+// Search functionality
+document.getElementById("searchInput")?.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        const searchValue = e.target.value.trim();
+        if (searchValue && termDefinitions[searchValue.toUpperCase()]) {
+            showTermDefinition(searchValue.toUpperCase());
+        } else if (searchValue) {
+            alert(`🔍 Searching for "${searchValue}" in BrainByte dictionary...`);
+        }
+    }
+});
+
+// Event listeners
+quizSelector.addEventListener("change", changeQuiz);
+document.getElementById("randomQuizBtn")?.addEventListener("click", randomQuiz);
+submitBtn.addEventListener("click", handleSubmit);
+nextBtn.addEventListener("click", nextQuestion);
+resetBtn.addEventListener("click", resetQuiz);
+
+// Initialize
+function init() {
+    populateQuizGrid();
+    displayQuestion();
+    loadSavedSettings();
+}
+
+init();
+</script>
+</body>
+</html>

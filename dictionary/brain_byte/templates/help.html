@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BrainByte Help Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a202c;
+        }
+
+        /* Header - Responsive with larger mobile nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            min-height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #edf2f7;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            header {
+                padding: 0 40px;
+                height: 70px;
+                min-height: 70px;
+                flex-wrap: nowrap;
+                gap: 15px;
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 8px 0;
+        }
+
+        @media (min-width: 768px) {
+            .logo-section {
+                gap: 12px;
+                font-size: 20px;
+                padding: 0;
+            }
+        }
+
+        .logo-icon {
+            color: #1a3646;
+            font-size: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .logo-icon {
+                font-size: 26px;
+            }
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 180px;
+            order: 2;
+        }
+
+        @media (min-width: 768px) {
+            .search-container {
+                order: 0;
+                max-width: 500px;
+                margin: 0 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .search-container {
+                margin: 0 60px;
+            }
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            background-color: #f7fafc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .search-container input {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        .search-container input:focus {
+            outline: none;
+            background-color: #fff;
+            border-color: #cbd5e0;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+            flex-shrink: 0;
+            order: 1;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                gap: 25px;
+                font-size: 14px;
+                order: 0;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            nav {
+                gap: 30px;
+                font-size: 15px;
+            }
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+            white-space: nowrap;
+            padding: 10px 8px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            nav a {
+                padding: 0;
+            }
+        }
+
+        nav a:hover {
+            color: #1a3646;
+        }
+
+        nav i {
+            cursor: pointer;
+            transition: color 0.2s;
+            font-size: 20px;
+            padding: 10px 8px;
+        }
+
+        @media (min-width: 768px) {
+            nav i {
+                font-size: 18px;
+                padding: 0;
+            }
+        }
+
+        nav i:hover {
+            color: #1a3646;
+        }
+
+        /* Page Wrapper - Responsive */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 70px);
+        }
+
+        @media (min-width: 768px) {
+            .page-wrapper {
+                min-height: calc(100vh - 70px);
+                flex-direction: row;
+            }
+        }
+
+        /* Main Content - Responsive */
+        .main-content {
+            background-color: #1a3646;
+            color: #ffffff;
+            padding: 30px 20px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                width: 60%;
+                padding: 40px 40px 80px 40px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                padding: 40px 60px 80px 80px;
+            }
+        }
+
+        .breadcrumb {
+            margin-bottom: 25px;
+            font-size: 12px;
+            color: #a0aec0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .breadcrumb {
+                margin-bottom: 40px;
+                font-size: 13px;
+            }
+        }
+
+        .breadcrumb span { 
+            cursor: pointer; 
+            padding: 5px 0;
+        }
+
+        .breadcrumb .active { 
+            color: #fff; 
+            font-weight: 500; 
+        }
+
+        section {
+            margin-bottom: 35px;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                margin-bottom: 50px;
+                max-width: 800px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            section {
+                margin-bottom: 60px;
+            }
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 768px) {
+            h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            h2 {
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            font-size: 14px;
+            color: #cbd5e0;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            padding-left: 20px;
+            word-break: break-word;
+        }
+
+        @media (min-width: 768px) {
+            li {
+                font-size: 15px;
+                padding: 7px 0;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            li {
+                font-size: 16px;
+                padding: 8px 0;
+            }
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #4a5568;
+        }
+
+        li:hover {
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        /* Sidebar - Responsive */
+        .sidebar {
+            background-color: #ffffff;
+            padding: 25px 20px;
+            width: 100%;
+            border-top: 1px solid #edf2f7;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar {
+                width: 40%;
+                padding: 40px 50px;
+                border-top: none;
+                border-left: 1px solid #edf2f7;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar {
+                padding: 40px 60px;
+            }
+        }
+
+        .sidebar-btn-group {
+            display: flex;
+            background-color: #122b39;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 100%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .sidebar-btn-group {
+                max-width: 350px;
+            }
+        }
+
+        .a1 {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar-btn-group button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar-btn-group button {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar-btn-group button {
+                padding: 16px;
+                font-size: 15px;
+            }
+        }
+
+        .sidebar-btn-group button:last-child {
+            border-right: none;
+        }
+
+        .sidebar-btn-group button:hover {
+            background-color: #1e3a4f;
+        }
+
+        /* Touch-friendly improvements */
+        li, .sidebar-btn-group button, nav i, nav a, .logo-section, .breadcrumb span {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        li:active {
+            transform: translateX(3px);
+        }
+
+        .sidebar-btn-group button:active {
+            transform: scale(0.98);
+        }
+
+        /* Smooth scrolling */
+        .main-content {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar */
+        .main-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content::-webkit-scrollbar {
+                width: 8px;
+            }
+        }
+        
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        /* Mobile menu adjustments */
+        @media (max-width: 480px) {
+            .logo-section span {
+                font-size: 14px;
+            }
+            
+            h2 {
+                font-size: 18px;
+            }
+            
+            li {
+                font-size: 13px;
+                padding: 6px 0;
+            }
+            
+            .sidebar-btn-group button {
+                padding: 12px;
+                font-size: 13px;
+            }
+            
+            nav a {
+                font-size: 13px;
+                padding: 8px 6px;
+            }
+            
+            nav i {
+                font-size: 18px;
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section" onclick="window.location.href='{% url 'home' %}'">
+            <i class="fa-solid fa-brain logo-icon"></i>
+            <span>BrainByte.com</span>
+        </div>
+
+        <nav>
+            <i class="fa-solid fa-shuffle" id="randomTermIcon" title="Random Term"></i>
+            <a href="{% url 'terms' %}">Terms</a>
+            <a href="{% url 'quiz_list' %}">Quizzes</a>
+            <i class="fa-solid fa-gear" id="settingsIcon" title="Settings"></i>
+        </nav>
+
+        <form method="GET" action="{% url 'search_results' %}" style="flex: 1;">
+            <div class="search-container">
+                <input type="text" name="q" placeholder="Search a tech term (e.g. router, dongle)">
+            </div>
+        </form>
+    </header>
+
+    <div class="page-wrapper">
+        <main class="main-content">
+            <div class="breadcrumb">
+                <span onclick="window.location.href='{% url 'home' %}'">Home</span> 
+                <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> 
+                <span class="active">Help Center</span>
+            </div>
+
+            <section>
+                <h2>Technical Questions</h2>
+                <ul>
+                    <li onclick="showHelpInfo('What are the unit of measurement for data storage?', 'Data storage units include bits, bytes, kilobytes (KB), megabytes (MB), gigabytes (GB), terabytes (TB), petabytes (PB), and more. 1 byte = 8 bits, 1 KB = 1024 bytes, etc.')">What are the unit of measurement for data storage?</li>
+                    <li onclick="showHelpInfo('32-bit vs 64-bit', '32-bit systems can address up to 4GB of RAM, while 64-bit systems can address much more (up to 16 exabytes). 64-bit is faster and more efficient for modern applications.')">What is the different between a 32-bit and 64-bit storage?</li>
+                    <li onclick="showHelpInfo('Top 10 miswritten tech terms', 'Commonly misspelled tech terms: Wi-Fi (not Wifi), JavaScript (not Java Script), macOS (not Mac OS), iPhone (not Iphone), etc.')">The top 10 miswritten and misspelled tech terms</li>
+                    <li onclick="showHelpInfo('Top 10 misused tech terms', 'Commonly misused terms: Virus vs Malware, Hacker vs Cracker, Internet vs World Wide Web, RAM vs Storage, etc.')">The top 10 misused tech terms</li>
+                    <li onclick="showHelpInfo('macOS versions', 'macOS versions: Cheetah (10.0), Puma (10.1), Jaguar (10.2), Panther (10.3), Tiger (10.4), Leopard (10.5), Snow Leopard (10.6), Lion (10.7), Mountain Lion (10.8), Mavericks (10.9), Yosemite (10.10), El Capitan (10.11), Sierra (10.12), High Sierra (10.13), Mojave (10.14), Catalina (10.15), Big Sur (11), Monterey (12), Ventura (13), Sonoma (14), Sequoia (15).')">The full list of macOS (Mac OS X) version</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Understanding BrainByte.com definitions</h2>
+                <ul>
+                    <li onclick="showHelpInfo('How definitions are structured', 'Each definition includes: term name, clear definition, example usage, related terms, and sometimes technical vs beginner explanations.')">How definitions are structured</li>
+                    <li onclick="showHelpInfo('Understanding example and use cases', 'Examples show real-world usage of the term, helping you understand context and practical applications.')">Understanding example and use cases</li>
+                    <li onclick="showHelpInfo('Acronyms and abbreviations explained', 'Tech acronyms are explained with full form and context. Common examples: API (Application Programming Interface), CPU (Central Processing Unit).')">Acronyms and abbreviations explained</li>
+                    <li onclick="showHelpInfo('RAM vs ROM', 'RAM (Random Access Memory) is volatile temporary storage; ROM (Read Only Memory) is permanent storage. RAM is faster but loses data when powered off.')">Differences between similar terms (e.g RAM and ROM)</li>
+                    <li onclick="showHelpInfo('Beginner vs Advanced explanations', 'Each term includes beginner-friendly explanations and advanced technical details for deeper understanding.')">Beginners and Advanced explanation</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Quizzes and Learning tools</h2>
+                <ul>
+                    <li onclick="showHelpInfo('How BrainByte.com works', 'BrainByte.com offers a comprehensive tech dictionary with definitions, examples, and interactive quizzes to test your knowledge.')">How BrainByte.com works</li>
+                    <li onclick="showHelpInfo('Types of quizzes', 'Multiple choice quizzes test your knowledge with 4 answer options. True/False quizzes check basic understanding. Both provide instant feedback.')">Types of quizzes (Multiple choice, True and False)</li>
+                    <li onclick="showHelpInfo('Quiz difficulty levels', 'Beginner (basic concepts), Intermediate (practical knowledge), Advanced (deep technical understanding).')">Quiz difficulty levels</li>
+                    <li onclick="showHelpInfo('Understanding quiz scores', 'Scores show percentage correct. 80%+ = Excellent, 50-79% = Good, below 50% = Needs improvement. Retake quizzes to improve!')">Understanding quiz scores</li>
+                    <li onclick="showHelpInfo('Retaking quizzes', 'You can retake quizzes anytime to improve your score and reinforce learning. Track your progress over time.')">Retaking quizzes and learning progress</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Contributions & Feedback</h2>
+                <ul>
+                    <li onclick="showHelpInfo('Suggesting a new Tech term', 'Email your suggestion to suggestions@brainbyte.com with the term, definition, and example usage.')">Suggesting a new Tech term</li>
+                    <li onclick="showHelpInfo('Reporting incorrect definitions', 'Found an error? Email corrections@brainbyte.com with the term and correct information. We review all submissions.')">Reporting incorrect or outdated definitions</li>
+                    <li onclick="showHelpInfo('Submitting feedback', 'Send feedback or improvement ideas to feedback@brainbyte.com. We value your input!')">Submitting feedback or improvement ideas</li>
+                    <li onclick="showHelpInfo('How BrainByte.com review contributions', 'Our team reviews all contributions within 5-7 business days. Approved contributions are credited.')">How BrainByte.com review contributions</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Accessibility & Language Support</h2>
+                <ul>
+                    <li onclick="showHelpInfo('Using BrainByte.com with screen readers', 'Our site is optimized for screen readers with ARIA labels, semantic HTML, and keyboard navigation support.')">Using BrainByte.com with screen readers</li>
+                    <li onclick="showHelpInfo('Font size and readability options', 'Use browser zoom (Ctrl/Cmd +) or adjust settings in your browser preferences for better readability.')">Font size and readability options</li>
+                    <li onclick="showHelpInfo('Simple-English explanation', 'We provide both technical definitions and simple-English explanations to make tech accessible to everyone.')">Simple-English explanation</li>
+                    <li onclick="showHelpInfo('Language and translation support', 'Translation support coming soon! Currently available in English. More languages planned for 2026.')">Language and translation support</li>
+                </ul>
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-btn-group">
+                <button onclick="window.location.href='{% url 'terms' %}'"><span class="a1"><i class="fas fa-book"></i> Browse Terms</span></button>
+                <button class="button2" onclick="window.location.href='{% url 'quiz_list' %}'"><span class="a1"><i class="fas fa-question-circle"></i> Quizzes</span></button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal for displaying help information -->
+    <div id="helpModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: #1a3646; border-radius: 20px; max-width: 500px; width: 90%; margin: 20px; animation: slideDown 0.3s;">
+            <div style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color: #4fd1c5; margin: 0; font-size: 20px;" id="modalTitle">Title</h3>
+                <span id="closeModal" style="color: white; font-size: 28px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">&times;</span>
+            </div>
+            <div style="padding: 20px;">
+                <p style="color: #cbd5e0; line-height: 1.6; margin-bottom: 20px;" id="modalContent"></p>
+                <button onclick="closeModal()" style="background: #4fd1c5; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <script>
+        // Modal functions
+        const modal = document.getElementById('helpModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        function showHelpInfo(title, content) {
+            modalTitle.textContent = title;
+            modalContent.textContent = content;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeModalBtn.onclick = closeModal;
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Random Term functionality
+        const randomTermIcon = document.getElementById('randomTermIcon');
+        const techTerms = [
+            'API', 'CPU', 'RAM', 'ROM', 'URL', 'HTTP', 'HTTPS', 'HTML', 'CSS', 
+            'JavaScript', 'Python', 'Java', 'C++', 'SQL', 'NoSQL', 'Git', 'GitHub',
+            'Router', 'Modem', 'Firewall', 'VPN', 'Cloud', 'AWS', 'Azure', 'Docker',
+            'Kubernetes', 'Machine Learning', 'AI', 'Blockchain', 'IoT', 'Big Data',
+            'Terminal', 'Compiler', 'Interpreter', 'Algorithm', 'Database', 'Server'
+        ];
+        
+        const termDefinitions = {
+            'API': 'Application Programming Interface - allows different software applications to communicate.',
+            'CPU': 'Central Processing Unit - the brain of the computer that performs most processing.',
+            'RAM': 'Random Access Memory - temporary memory that stores data currently being used.',
+            'ROM': 'Read Only Memory - permanent memory that stores boot instructions.',
+            'URL': 'Uniform Resource Locator - the address of a web page.',
+            'HTTPS': 'HyperText Transfer Protocol Secure - secure version of HTTP.',
+            'HTML': 'HyperText Markup Language - standard language for creating web pages.',
+            'CSS': 'Cascading Style Sheets - language for styling web pages.',
+            'Python': 'A high-level programming language known for readability and versatility.',
+            'Java': 'A object-oriented programming language for cross-platform applications.',
+            'Firewall': 'Network security system that monitors and controls incoming/outgoing traffic.',
+            'VPN': 'Virtual Private Network - creates a secure connection over the internet.',
+            'Cloud': 'Internet-based computing that provides shared computing resources.',
+            'AI': 'Artificial Intelligence - simulation of human intelligence in machines.',
+            'Blockchain': 'Distributed ledger technology for secure transactions.',
+            'IoT': 'Internet of Things - network of connected physical devices.',
+            'Terminal': 'Text-based interface to interact with an operating system.',
+            'Algorithm': 'Step-by-step procedure for solving a problem or calculation.',
+            'Database': 'Organized collection of structured information or data.',
+            'Server': 'Computer that provides data or services to other computers.'
+        };
+        
+        if (randomTermIcon) {
+            randomTermIcon.addEventListener('click', function() {
+                const randomTerm = techTerms[Math.floor(Math.random() * techTerms.length)];
+                const definition = termDefinitions[randomTerm] || 'A fundamental computer science concept. Search for this term to learn more!';
+                showHelpInfo(`Random Term: ${randomTerm}`, `${definition}\n\nClick on any term in the dictionary to see full details!`);
+            });
+        }
+        
+        // Settings functionality
+        const settingsIcon = document.getElementById('settingsIcon');
+        if (settingsIcon) {
+            settingsIcon.addEventListener('click', function() {
+                showHelpInfo('Settings', '⚙️ Settings Panel\n\nTheme, font size, and language preferences coming soon!\n\nYou can customize your experience in the full version.\n\nCurrently supported features:\n• Search for any tech term\n• Browse terms by category\n• Take interactive quizzes\n• Random term generator');
+            });
+        }
+        
+        // Touch-friendly improvements with larger tap targets
+        const clickableItems = document.querySelectorAll('li, .sidebar-btn-group button, .logo-section, nav a, nav i, .breadcrumb span');
+        clickableItems.forEach(item => {
+            item.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            item.addEventListener('touchend', function() {
+                this.style.opacity = '';
+            });
+        });
+    </script>
+</body>
+</html>
